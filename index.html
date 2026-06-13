@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus Pulih</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">anti scroll autopilot</p>
+          <h1>Focus Pulih</h1>
+          <p class="lead">Bangun ritme fokus, tahan dorongan buka sosmed, dan balikkan perhatian ke hal yang penting hari ini.</p>
+          <div class="hero-actions">
+            <button class="primary" id="startQuickFocus" type="button">Mulai Fokus</button>
+            <button class="ghost" id="openUrge" type="button">Lagi Pengen Scroll</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="assets/focus-visual.png" alt="">
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="ringkasan hari ini">
+        <article class="stat-card">
+          <span>Menit Fokus</span>
+          <strong id="focusMinutes">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Dorongan Ditahan</span>
+          <strong id="urgesHandled">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Streak</span>
+          <strong id="streakDays">0 hari</strong>
+        </article>
+        <article class="stat-card">
+          <span>Skor Pulih</span>
+          <strong id="recoveryScore">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <section class="panel focus-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">sesi sekarang</p>
+              <h2>Mode Fokus</h2>
+            </div>
+            <div class="preset-group" role="group" aria-label="durasi fokus">
+              <button class="preset active" data-minutes="15" type="button">15</button>
+              <button class="preset" data-minutes="25" type="button">25</button>
+              <button class="preset" data-minutes="45" type="button">45</button>
+            </div>
+          </div>
+
+          <div class="timer-wrap">
+            <div class="timer-ring" id="timerRing">
+              <span id="timerText">15:00</span>
+            </div>
+          </div>
+
+          <div class="focus-task">
+            <label for="focusTask">Target kecil</label>
+            <input id="focusTask" type="text" maxlength="70" placeholder="Contoh: baca 8 halaman, kerjakan 1 modul, rapikan catatan">
+          </div>
+
+          <div class="timer-actions">
+            <button class="primary" id="toggleTimer" type="button">Mulai</button>
+            <button class="secondary" id="finishTimer" type="button">Selesai</button>
+            <button class="ghost" id="resetTimer" type="button">Reset</button>
+          </div>
+        </section>
+
+        <section class="panel urge-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">saat ingin buka sosmed</p>
+              <h2>Pause 90 Detik</h2>
+            </div>
+            <span class="pill" id="urgeCountdown">Siap</span>
+          </div>
+
+          <div class="trigger-grid" id="triggerGrid">
+            <button data-trigger="Bosan" type="button">Bosan</button>
+            <button data-trigger="Cemas" type="button">Cemas</button>
+            <button data-trigger="Capek" type="button">Capek</button>
+            <button data-trigger="Autopilot" type="button">Autopilot</button>
+          </div>
+
+          <div class="replacement">
+            <p id="replacementText">Pilih pemicu, lalu lakukan pengganti kecil sebelum membuka aplikasi apa pun.</p>
+            <div class="replacement-actions">
+              <button class="primary" id="startPause" type="button">Mulai Pause</button>
+              <button class="secondary" id="showReading" type="button">Ambil Bacaan</button>
+              <button class="ghost" id="showPuzzle" type="button">Latihan Otak</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel substitute-panel" id="substitutePanel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">pengganti scroll</p>
+              <h2>Bacaan & Tantangan Otak</h2>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="jenis pengganti">
+              <button class="active" id="readingMode" type="button">Baca</button>
+              <button id="puzzleMode" type="button">Puzzle</button>
+            </div>
+          </div>
+
+          <article class="reading-card" id="readingCard">
+            <p class="source-label" id="readingSource"></p>
+            <blockquote id="readingExcerpt"></blockquote>
+            <p class="reading-note" id="readingNote"></p>
+            <div class="card-actions">
+              <button class="primary" id="markRead" type="button">Tandai Dibaca</button>
+              <button class="secondary" id="nextReading" type="button">Bacaan Lain</button>
+              <a class="link-button" id="sourceLink" href="#" target="_blank" rel="noreferrer">Buka Sumber</a>
+            </div>
+          </article>
+
+          <article class="puzzle-card hidden" id="puzzleCard">
+            <p class="source-label" id="puzzleLevel"></p>
+            <h3 id="puzzleQuestion"></h3>
+            <div class="choice-grid" id="puzzleChoices"></div>
+            <p class="puzzleFeedback" id="puzzleFeedback"></p>
+            <div class="card-actions">
+              <button class="secondary" id="nextPuzzle" type="button">Puzzle Lain</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel checklist-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">ritual harian</p>
+              <h2>Checklist Anti Brain Rot</h2>
+            </div>
+            <span class="pill" id="checkProgress">0/5</span>
+          </div>
+
+          <div class="checks" id="dailyChecks">
+            <label><input type="checkbox" data-check="noPhoneWake"> Tidak buka sosmed 30 menit setelah bangun</label>
+            <label><input type="checkbox" data-check="deepWork"> Satu sesi fokus tanpa pindah tab</label>
+            <label><input type="checkbox" data-check="walk"> Bergerak atau keluar ruangan 5 menit</label>
+            <label><input type="checkbox" data-check="learn"> Baca sumber nyata atau selesaikan satu puzzle</label>
+            <label><input type="checkbox" data-check="shutdown"> Taruh ponsel jauh sebelum tidur</label>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">catatan pola</p>
+              <h2>Jurnal Dorongan</h2>
+            </div>
+            <button class="secondary" id="clearLogs" type="button">Bersihkan</button>
+          </div>
+          <div class="log-list" id="logList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
